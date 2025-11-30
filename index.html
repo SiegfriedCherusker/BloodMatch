@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BloodMatch – Dating nach Blutgruppe</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        header {
+            background: #b80000;
+            color: white;
+            padding: 20px;
+            font-size: 28px;
+        }
+        .container {
+            margin: 30px auto;
+            padding: 20px;
+            max-width: 400px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        select, input, button {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        button {
+            background: #b80000;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .profile {
+            background: #eee;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header>BloodMatch ❤️ – Finde Singles mit deiner Blutgruppe</header>
+
+<div class="container">
+    <h2>Registrierung</h2>
+
+    <input id="name" type="text" placeholder="Dein Name" />
+
+    <select id="blood">
+        <option value="">Wähle deine Blutgruppe</option>
+        <option>0</option>
+        <option>A</option>
+        <option>B</option>
+        <option>AB</option>
+    </select>
+
+    <button onclick="register()">Weiter</button>
+</div>
+
+<div class="container" id="members" style="display:none;">
+    <h2>Passende Mitglieder</h2>
+    <div id="list"></div>
+</div>
+
+<script>
+    const demoUsers = [
+        {name:"Anna", blood:"A"},
+        {name:"Marie", blood:"0"},
+        {name:"Julia", blood:"B"},
+        {name:"Laura", blood:"A"},
+        {name:"Chris", blood:"AB"},
+        {name:"Tom", blood:"0"}
+    ];
+
+    function register(){
+        const name = document.getElementById("name").value;
+        const blood = document.getElementById("blood").value;
+
+        if(!name || !blood){
+            alert("Bitte gib deinen Namen und deine Blutgruppe ein!");
+            return;
+        }
+
+        document.querySelector(".container").style.display = "none";
+        document.getElementById("members").style.display = "block";
+
+        const matches = demoUsers.filter(u => u.blood === blood);
+
+        let html = "";
+        matches.forEach(u => {
+            html += `<div class="profile">${u.name} – Blutgruppe ${u.blood}</div>`;
+        });
+
+        document.getElementById("list").innerHTML = html;
+    }
+</script>
+
+</body>
+</html>
